@@ -92,7 +92,7 @@ function printReport(books) {
   console.log(`Total: ${total}\nRead: ${readCount}\nUnread: ${unreadCount}`);
 }
 
-markAsRead(1, library); //it can't find library.id: NaN
+markAsRead(1, library); //If several library.ids have the same value, it ony recognises the first one, and it can't find id: NaN
 console.log("\nBooks by genre:");
 displayBooks(getBooksByGenre(" mEMO  ", library)); //vulnerable to special characters
 printReport(library);
