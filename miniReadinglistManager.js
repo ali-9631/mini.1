@@ -47,7 +47,7 @@ function hasUnreadBooks(books) {
   return validateLibrary(books) && books.some((book) => !book.read);
 }
 
-function findBooksByGenre(genre, books) {
+function getBooksByGenre(genre, books) {
   if (typeof genre !== "string" || !genre.trim() || !validateLibrary(books)) {
     return [];
   }
@@ -94,6 +94,6 @@ function printReport(books) {
 
 markAsRead(1, library); //it can't find library.id: NaN
 console.log("\nBooks by genre:");
-displayBooks(findBooksByGenre(" mEMO  ", library)); //vulnerable to special characters
+displayBooks(getBooksByGenre(" mEMO  ", library)); //vulnerable to special characters
 printReport(library);
 console.log("\nHas unread books:", hasUnreadBooks(library)); //Thank you for reviewing my code! <3
