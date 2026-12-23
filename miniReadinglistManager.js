@@ -51,9 +51,10 @@ function getBooksByGenre(genre, books) {
   if (typeof genre !== "string" || !genre.trim() || !validateLibrary(books)) {
     return [];
   }
-  return books.filter((book) =>
+  const results = books.filter((book) =>
     book.genre.trim().toLowerCase().includes(genre.trim().toLowerCase()),
   );
+  if (validateLibrary(results)) return results;
 }
 
 function markAsRead(id, books) {
@@ -70,9 +71,8 @@ function markAsRead(id, books) {
     console.error("Error: This book is already read");
     return;
   }
-
   match.read = true;
-  console.log(`"${match.title}" marked as read`);
+  console.log(`"${match.title}" is marked as read`);
 }
 
 function printReport(books) {
@@ -90,7 +90,7 @@ function printReport(books) {
   console.log(`Total: ${total}\nRead: ${readCount}\nUnread: ${unreadCount}`);
 }
 
-markAsRead(1, library); //it can't find library.id: NaN//
+markAsRead(1, library);
 console.log("\nBooks by genre:");
 displayBooks(getBooksByGenre(" mEMO  ", library)); //vulnerable to special characters//
 printReport(library);
