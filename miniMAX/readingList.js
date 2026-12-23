@@ -26,6 +26,7 @@ export function displayBooks(books) {
     console.log('No books found');
     return;
   }
+
   for (const book of books) {
     const title = chalk.cyan(book.title);
     const status = book.read ? chalk.green('Read') : chalk.yellow('Unread');
@@ -38,6 +39,7 @@ export function displayBooks(books) {
 export function backup() {
   const timestamp = new Date().toISOString().replaceAll(':', '-');
   const backupName = `books.json.backup.${timestamp}`;
+
   try {
     const content = fs.readFileSync('books.json', 'utf8');
     fs.writeFileSync(backupName, content);
@@ -50,6 +52,7 @@ export function backup() {
 export function loadBooks() {
   try {
     const books = JSON.parse(fs.readFileSync('books.json', 'utf8'));
+
     if (!validateLibrary(books)) {
       console.error(
         `Error: Invalid library, please follow this structure: books = [{id: "number", author: "string", genre: "string", read: "boolean"},]`
@@ -58,12 +61,14 @@ export function loadBooks() {
       console.log('Creating a new library');
       return [];
     }
+
     return books;
   } catch (error) {
     if (error.code === 'ENOENT') {
       console.error('Error: books.json is missing\nCreating a new library');
       return [];
     }
+
     if ((error.name = 'SyntaxError')) {
       console.error('Error: books.json is corrupt');
       backup('books.json');
@@ -80,6 +85,7 @@ export function saveBooks(books) {
     );
     return;
   }
+
   try {
     fs.writeFileSync('books.json', JSON.stringify(books, null, 2));
     console.log('Saved to books.json');
@@ -95,26 +101,31 @@ export function addBook(book) {
     );
     return;
   }
+
   const books = loadBooks();
-  const titleExists = books.some(
+
+  const match = books.some(
     (existing) =>
       existing.title.trim().toLowerCase() === book.title.trim().toLowerCase()
   );
-  if (!titleExists) {
+
+  if (!match) {
     books.push(book);
+
     if (validateLibrary(books)) {
       console.log(`"${book.title}" is added`);
-      saveBooks(books);
-    } //BOOTAFOL//
+
+      saveBooks(books); //BOOTAFOL//
+    }
   } else console.error(`Error: "${book.title}" already exists`);
 }
 
 export function getUnreadBooks() {
   const books = loadBooks();
+
   const results = books.filter((book) => book.read === false);
-  if (validateLibrary(results)) {
-    return results;
-  }
+
+  if (validateLibrary(results)) return results;
 }
 
 export function getBooksByGenre(genre) {
@@ -124,12 +135,12 @@ export function getBooksByGenre(genre) {
   }
 
   const books = loadBooks();
+
   const results = books.filter((book) =>
     book.genre.trim().toLowerCase().includes(genre.trim().toLowerCase())
   );
-  if (validateLibrary(results)) {
-    return results;
-  }
+
+  if (validateLibrary(results)) return results;
 }
 
 export function getBooksByAuthor(author) {
@@ -139,12 +150,12 @@ export function getBooksByAuthor(author) {
   }
 
   const books = loadBooks();
+
   const results = books.filter((book) =>
     book.author.trim().toLowerCase().includes(author.trim().toLowerCase())
   );
-  if (validateLibrary(results)) {
-    return results;
-  }
+
+  if (validateLibrary(results)) return results;
 }
 
 export function markAsRead(id) {
@@ -152,22 +163,27 @@ export function markAsRead(id) {
     console.error(`Error: id must be a number`);
     return;
   }
+
   const books = loadBooks();
+
   const match = books.find((book) => book.id === id);
   if (!match) {
     console.error(`Error: No books found with id ${id}`);
     return;
   }
+
   if (match.read) {
     console.error(`Error: "${match.title}" is already read`);
     return;
   }
+
   const updated = books.map((book) => {
     if (book.id === id) {
       return { ...book, read: true }; //spicy//
     }
     return book;
   });
+
   if (validateLibrary(updated)) {
     console.log(`"${match.title}" is marked as read`);
     saveBooks(updated);
@@ -184,16 +200,20 @@ export function hasUnreadBooks() {
 
 export function printAllBooks() {
   const books = loadBooks();
+
   console.log(chalk.bold('\n📚 READING LIST\n'));
   console.log(chalk.bold('All Books:'));
+
   displayBooks(books);
 }
 
 export function printSummary() {
   const books = loadBooks();
   const total = getTotalBooks();
+
   const readCount = books.filter((book) => book.read).length;
   const unreadCount = total - readCount;
+
   console.log(chalk.bold('\n📊 SUMMARY\n'));
   console.log(chalk.bold(`Total Books: ${total}`));
   console.log(chalk.bold(`Read: ${readCount}`));
