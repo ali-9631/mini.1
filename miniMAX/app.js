@@ -12,17 +12,9 @@ import {
   getBooksByAuthor,
 } from './readingList.js';
 
-const newBook = {
-  id: 13,
-  author: 'Meriadoc Brandybuck',
-  title: 'Herblore of the Shire',
-  genre: 'Flora',
-  read: false,
-};
-
 markAsRead(4);
 
-addBook(newBook);
+addBook('Herblore of the Shire', 'Meriadoc Brandybuck', 'Flora');
 
 console.log('\nHas unread books?', hasUnreadBooks());
 
@@ -39,19 +31,11 @@ displayBooks(getUnreadBooks());
 
 printSummary();
 
-// test:
+// tests:
 //markAsRead(1);
 //markAsRead('1');
 //markAsRead(104);
 //displayBooks(getBooksByAuthor(''));
 //displayBooks(getBooksByGenre('cars'));
-/*
-const newBook2 = {
-  id: '14',
-  author: 'Peregrin Took',
-  title: 'The Art of Second Breakfast',
-  genre: 'Culinary memoir',
-};
-
-addBook(newBook2);
-*/
+//addBook('Quenta Silmarillion', 'Pengolodh', 'History');
+//addBook('The Art of Second Breakfast', 'Peregrin Took', '');
