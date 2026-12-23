@@ -1,4 +1,4 @@
-import fs, { read } from 'node:fs';
+import fs from 'node:fs';
 import chalk from 'chalk';
 
 export function validateBook(book) {
@@ -24,6 +24,7 @@ export function validateLibrary(books) {
 export function displayBooks(books) {
   if (!validateLibrary(books) || !books.length) {
     console.log('No books found');
+    return;
   }
   for (const book of books) {
     const title = chalk.cyan(book.title);
@@ -101,14 +102,19 @@ export function addBook(book) {
   );
   if (!titleExists) {
     books.push(book);
-    console.log(`"${book.title}" is added`);
-    saveBooks(books);
+    if (validateLibrary(books)) {
+      console.log(`"${book.title}" is added`);
+      saveBooks(books);
+    } //BOOTAFOL//
   } else console.error(`Error: "${book.title}" already exists`);
 }
 
 export function getUnreadBooks() {
   const books = loadBooks();
-  return books.filter((book) => book.read === false);
+  const results = books.filter((book) => book.read === false);
+  if (validateLibrary(results)) {
+    return results;
+  }
 }
 
 export function getBooksByGenre(genre) {
@@ -118,9 +124,12 @@ export function getBooksByGenre(genre) {
   }
 
   const books = loadBooks();
-  return books.filter((book) =>
+  const results = books.filter((book) =>
     book.genre.trim().toLowerCase().includes(genre.trim().toLowerCase())
   );
+  if (validateLibrary(results)) {
+    return results;
+  }
 }
 
 export function getBooksByAuthor(author) {
@@ -130,9 +139,12 @@ export function getBooksByAuthor(author) {
   }
 
   const books = loadBooks();
-  return books.filter((book) =>
+  const results = books.filter((book) =>
     book.author.trim().toLowerCase().includes(author.trim().toLowerCase())
   );
+  if (validateLibrary(results)) {
+    return results;
+  }
 }
 
 export function markAsRead(id) {
@@ -156,8 +168,10 @@ export function markAsRead(id) {
     }
     return book;
   });
-  console.log(`"${match.title}" is marked as read`);
-  saveBooks(updated);
+  if (validateLibrary(updated)) {
+    console.log(`"${match.title}" is marked as read`);
+    saveBooks(updated);
+  }
 }
 
 export function getTotalBooks() {
@@ -185,3 +199,5 @@ export function printSummary() {
   console.log(chalk.bold(`Read: ${readCount}`));
   console.log(chalk.bold(`Unread: ${unreadCount}\n`));
 }
+
+//Thank you for reviewing my code! <3
