@@ -113,13 +113,25 @@ export function getUnreadBooks() {
 
 export function getBooksByGenre(genre) {
   if (typeof genre !== 'string' || !genre.trim()) {
-    console.error('Error: Genre must be a non empty string');
+    console.error('Error: genre must be a non empty string');
     return [];
   }
 
   const books = loadBooks();
   return books.filter((book) =>
     book.genre.trim().toLowerCase().includes(genre.trim().toLowerCase())
+  );
+}
+
+export function getBooksByAuthor(author) {
+  if (typeof author !== 'string' || !author.trim()) {
+    console.error('Error: author must be a non empty string');
+    return [];
+  }
+
+  const books = loadBooks();
+  return books.filter((book) =>
+    book.author.trim().toLowerCase().includes(author.trim().toLowerCase())
   );
 }
 
@@ -137,10 +149,10 @@ export function markAsRead(id) {
   if (match.read) {
     console.error(`Error: "${match.title}" is already read`);
     return;
-  } //Spicy :D
+  }
   const updated = books.map((book) => {
     if (book.id === id) {
-      return { ...book, read: true };
+      return { ...book, read: true }; //spicy//
     }
     return book;
   });
@@ -158,7 +170,7 @@ export function hasUnreadBooks() {
 
 export function printAllBooks() {
   const books = loadBooks();
-  console.log("\n📚 FRODO's READING LIST 📚\n");
+  console.log(chalk.bold('\n📚 READING LIST\n'));
   console.log(chalk.bold('All Books:'));
   displayBooks(books);
 }
@@ -168,7 +180,7 @@ export function printSummary() {
   const total = getTotalBooks();
   const readCount = books.filter((book) => book.read).length;
   const unreadCount = total - readCount;
-  console.log(chalk.bold('\n📊 SUMMARY 📊\n'));
+  console.log(chalk.bold('\n📊 SUMMARY\n'));
   console.log(chalk.bold(`Total Books: ${total}`));
   console.log(chalk.bold(`Read: ${readCount}`));
   console.log(chalk.bold(`Unread: ${unreadCount}\n`));
