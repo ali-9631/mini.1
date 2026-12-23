@@ -8,7 +8,7 @@
   },
   {
     "id": 2,
-    "title": "Narn i Chîn Húrin",
+    "title": "The Children of Húrin",
     "author": "Dírhavel",
     "genre": "Tragedy",
     "read": false
@@ -43,16 +43,16 @@
   },
   {
     "id": 7,
-    "title": "The Silmarillion",
-    "author": "Pengolodh",
-    "genre": "History",
+    "title": "Ainulindalë",
+    "author": "Rúmil",
+    "genre": "Mythology",
     "read": true
   },
   {
     "id": 8,
-    "title": "The Book of Lost Tales",
+    "title": "Annals of Valinor",
     "author": "Rúmil",
-    "genre": "History",
+    "genre": "Chronicle",
     "read": true
   },
   {
@@ -64,23 +64,23 @@
   },
   {
     "id": 10,
-    "title": "The Adventures of Tom Bombadil",
-    "author": "Tom Bombadil",
-    "genre": "Poetry",
-    "read": true
-  },
-  {
-    "id": 11,
-    "title": "The Annals of Aman",
+    "title": "Annals of Beleriand",
     "author": "Pengolodh",
     "genre": "Chronicle",
     "read": false
   },
   {
-    "id": 12,
-    "title": "The Grey Annals",
+    "id": 11,
+    "title": "Quenta Silmarillion",
     "author": "Pengolodh",
     "genre": "History",
+    "read": false
+  },
+  {
+    "id": 12,
+    "title": "The Song of Parting",
+    "author": "Beren Erchamion",
+    "genre": "Poetry",
     "read": false
   }
 ]
