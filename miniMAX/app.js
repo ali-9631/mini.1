@@ -21,7 +21,6 @@ const newBook = {
 };
 
 markAsRead(4);
-markAsRead(1);
 
 addBook(newBook);
 
@@ -39,3 +38,20 @@ console.log('\nUnread books:');
 displayBooks(getUnreadBooks());
 
 printSummary();
+
+// test:
+//markAsRead(1);
+//markAsRead('1');
+//markAsRead(104);
+//displayBooks(getBooksByAuthor(''));
+//displayBooks(getBooksByGenre('cars'));
+/*
+const newBook2 = {
+  id: '14',
+  author: 'Peregrin Took',
+  title: 'The Art of Second Breakfast',
+  genre: 'Culinary memoir',
+};
+
+addBook(newBook2);
+*/
