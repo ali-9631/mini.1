@@ -4,7 +4,7 @@ An extended version of **mini**, with additional functionality and a modular pro
 
 #### Features
 
-Add books with duplicate-title checking, find unread books, filter by genre and mark books as read. Load, save and back up library data using JSON, validate book and library data, display reading lists and summary, and format terminal output using Chalk.
+Add books with duplicate-title checking, find unread books, filter by genre, author and mark books as read. Load, save and back up library data using JSON, validate book and library data, display reading lists and summary, and format terminal output using Chalk.
 
 #### Learning Objectives
 
