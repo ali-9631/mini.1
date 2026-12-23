@@ -81,12 +81,12 @@ function printReport(books) {
     return;
   }
 
-  console.log("\n📚 READING LIST 📚\n");
+  console.log("\n📚 READING LIST\n");
   displayBooks(books);
   const total = books.length;
   const readCount = books.filter((book) => book.read).length;
   const unreadCount = total - readCount;
-  console.log("\n📊 SUMMARY 📊\n");
+  console.log("\n📊 SUMMARY\n");
   console.log(`Total: ${total}\nRead: ${readCount}\nUnread: ${unreadCount}`);
 }
 
