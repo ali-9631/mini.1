@@ -1,4 +1,4 @@
-# mini Reading List Manager
+# 📚 mini Reading List Manager
 
 #### About
 
