@@ -1,4 +1,4 @@
-# 📚 miniMAX — Reading List Manager
+# 📚 miniMAX Reading List Manager
 
 An extended version of **mini**, with additional functionality and a modular project structure.
 
