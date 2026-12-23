@@ -51,11 +51,9 @@ function getBooksByGenre(genre, books) {
   if (typeof genre !== "string" || !genre.trim() || !validateLibrary(books)) {
     return [];
   }
-  const search = genre.trim().toLowerCase();
-  const results = books.filter((book) =>
-    book.genre.trim().toLowerCase().includes(search),
+  return books.filter((book) =>
+    book.genre.trim().toLowerCase().includes(genre.trim().toLowerCase()),
   );
-  return results;
 }
 
 function markAsRead(id, books) {
@@ -92,8 +90,10 @@ function printReport(books) {
   console.log(`Total: ${total}\nRead: ${readCount}\nUnread: ${unreadCount}`);
 }
 
-markAsRead(1, library); //If several library.ids have the same value, it ony recognises the first one, and it can't find id: NaN
+markAsRead(1, library); //it can't find library.id: NaN//
 console.log("\nBooks by genre:");
-displayBooks(getBooksByGenre(" mEMO  ", library)); //vulnerable to special characters
+displayBooks(getBooksByGenre(" mEMO  ", library)); //vulnerable to special characters//
 printReport(library);
-console.log("\nHas unread books:", hasUnreadBooks(library)); //Thank you for reviewing my code! <3
+console.log("\nHas unread books:", hasUnreadBooks(library));
+
+//Thank you for reviewing my code! <3
