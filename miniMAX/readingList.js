@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import chalk from 'chalk';
 
-export function validateBook(book) {
+//Validation:
+function validateBook(book) {
   return (
     book !== null &&
     !Array.isArray(book) &&
@@ -17,39 +18,17 @@ export function validateBook(book) {
   );
 }
 
-export function validateLibrary(books) {
+function validateLibrary(books) {
   return Array.isArray(books) && books.every((book) => validateBook(book));
 }
 
-export function displayBooks(books) {
-  if (!validateLibrary(books) || !books.length) {
-    console.log('No books found');
-    return;
-  }
-
-  for (const book of books) {
-    const title = chalk.cyan(book.title);
-    const status = book.read ? chalk.green('Read') : chalk.yellow('Unread');
-    console.log(
-      `${book.id}. ${title} by ${book.author} (${book.genre}) - ${status}`
-    );
-  }
+function generateID() {
+  const library = loadBooks();
+  return library.reduce((max, book) => (book.id > max ? book.id : max), 0) + 1;
 }
 
-export function backup() {
-  const timestamp = new Date().toISOString().replaceAll(':', '-');
-  const backupName = `books.json.backup.${timestamp}`;
-
-  try {
-    const content = fs.readFileSync('books.json', 'utf8');
-    fs.writeFileSync(backupName, content);
-    console.log('books.json backed up successfully');
-  } catch (error) {
-    throw Error('Backup failed:', error.message);
-  }
-}
-
-export function loadBooks() {
+//File operations:
+function loadBooks() {
   try {
     const books = JSON.parse(fs.readFileSync('books.json', 'utf8'));
 
@@ -78,7 +57,7 @@ export function loadBooks() {
   }
 }
 
-export function saveBooks(books) {
+function saveBooks(books) {
   if (!validateLibrary(books)) {
     console.error(
       'Error: Invalid library, please follow this structure: books = [{id: "number", author: "string", genre: "string", read: "boolean"},]'
@@ -94,30 +73,98 @@ export function saveBooks(books) {
   }
 }
 
-export function addBook(book) {
+function backup() {
+  const timestamp = new Date().toISOString().replaceAll(':', '-');
+  const backupName = `books.json.backup.${timestamp}`;
+
+  try {
+    const content = fs.readFileSync('books.json', 'utf8');
+    fs.writeFileSync(backupName, content);
+    console.log('books.json backed up successfully');
+  } catch (error) {
+    throw Error('Backup failed:', error.message);
+  }
+}
+
+//Book management:
+export function addBook(title, author, genre, read) {
+  const id = generateID();
+  if (!read) read = false;
+
+  const book = {
+    id: id,
+    title: title,
+    author: author,
+    genre: genre,
+    read: read,
+  };
+
   if (!validateBook(book)) {
     console.error(
-      'Error: Invalid book, please follow this structure: book = {id: "number", author: "string", genre: "string", read: "boolean"}'
+      'Error: Invalid book, please follow this structure: ("title","author","genre", optional:boolean)'
     );
     return;
   }
 
   const books = loadBooks();
 
-  const match = books.some(
+  const matchTitle = books.some(
     (existing) =>
       existing.title.trim().toLowerCase() === book.title.trim().toLowerCase()
   );
 
-  if (!match) {
+  if (matchTitle) {
+    console.error(`Error: "${book.title}" already exists`);
+  } else {
     books.push(book);
 
     if (validateLibrary(books)) {
       console.log(`"${book.title}" is added`);
 
-      saveBooks(books); //BOOTAFOL//
+      saveBooks(books); //Beatiful//
     }
-  } else console.error(`Error: "${book.title}" already exists`);
+  }
+}
+
+export function markAsRead(id) {
+  if (typeof id !== 'number') {
+    console.error(`Error: id must be a number`);
+    return;
+  }
+
+  const books = loadBooks();
+
+  const match = books.find((book) => book.id === id);
+  if (!match) {
+    console.error(`Error: No books found with id ${id}`);
+    return;
+  }
+
+  if (match.read) {
+    console.error(`Error: "${match.id}.${match.title}" is already read`);
+    return;
+  }
+
+  const updated = books.map((book) => {
+    if (book.id === id) {
+      return { ...book, read: true }; //spicy//
+    }
+    return book;
+  });
+
+  if (validateLibrary(updated)) {
+    console.log(`"${match.title}" is marked as read`);
+    saveBooks(updated);
+  }
+}
+
+//Book queries
+function getTotalBooks() {
+  return loadBooks().length;
+}
+
+export function hasUnreadBooks() {
+  return loadBooks().some((book) => book.read === false);
 }
 
 export function getUnreadBooks() {
@@ -158,44 +205,20 @@ export function getBooksByAuthor(author) {
   if (validateLibrary(results)) return results;
 }
 
-export function markAsRead(id) {
-  if (typeof id !== 'number') {
-    console.error(`Error: id must be a number`);
+//Display:
+export function displayBooks(books) {
+  if (!validateLibrary(books) || !books.length) {
+    console.log('No books found');
     return;
   }
 
-  const books = loadBooks();
-
-  const match = books.find((book) => book.id === id);
-  if (!match) {
-    console.error(`Error: No books found with id ${id}`);
-    return;
+  for (const book of books) {
+    const title = chalk.cyan(book.title);
+    const status = book.read ? chalk.green('Read') : chalk.yellow('Unread');
+    console.log(
+      `${book.id}. ${title} by ${book.author} (${book.genre}) - ${status}`
+    );
   }
-
-  if (match.read) {
-    console.error(`Error: "${match.title}" is already read`);
-    return;
-  }
-
-  const updated = books.map((book) => {
-    if (book.id === id) {
-      return { ...book, read: true }; //spicy//
-    }
-    return book;
-  });
-
-  if (validateLibrary(updated)) {
-    console.log(`"${match.title}" is marked as read`);
-    saveBooks(updated);
-  }
-}
-
-export function getTotalBooks() {
-  return loadBooks().length;
-}
-
-export function hasUnreadBooks() {
-  return loadBooks().some((book) => book.read === false);
 }
 
 export function printAllBooks() {
