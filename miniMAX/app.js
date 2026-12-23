@@ -20,7 +20,7 @@ const newBook = {
   read: false,
 };
 
-markAsRead(4);
+markAsRead(8);
 addBook(newBook);
 console.log('\nHas unread books?', hasUnreadBooks());
 console.log('\nUnread books:');
@@ -28,6 +28,6 @@ displayBooks(getUnreadBooks());
 console.log('\nBooks by author:');
 displayBooks(getBooksByAuthor(' BaGGiNs '));
 console.log('\nBooks by genre:');
-displayBooks(getBooksByGenre('   fLOr  '));
+displayBooks(getBooksByGenre('   rOMAN  '));
 printAllBooks();
 printSummary();
