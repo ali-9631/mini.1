@@ -4,11 +4,11 @@
 
 #### Features
 
-Add books with duplicate-title checking, find unread books, mark books as read, filter by genre and author. Load, save and back up library data using JSON, validate book and library data, display reading lists, summary, and format terminal output using Chalk.
+Add books with duplicate-title checking, delete books, find unread books, mark books as read, filter by genre and author. Load, save and back up library data using JSON, validate book and library data, display reading lists, summary, and format terminal output using Chalk.
 
 #### Learning Objectives
 
-JavaScript functions, array methods and object manipulation, input/output validation, synchronous file system operations, error handling, and using npm packages.
+JavaScript functions, array methods and object manipulation, input and validation, synchronous file system operations, error handling, and using npm packages.
 
 #### mini
 
