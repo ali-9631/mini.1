@@ -10,7 +10,10 @@ import {
   printSummary,
   displayBooks,
   getBooksByAuthor,
+  loadBooks,
 } from './readingList.js';
+
+loadBooks();
 
 markAsRead(4);
 
@@ -32,10 +35,10 @@ displayBooks(getUnreadBooks());
 printSummary();
 
 // tests:
-//markAsRead(1);
-//markAsRead('1');
-//markAsRead(104);
-//displayBooks(getBooksByAuthor(''));
-//displayBooks(getBooksByGenre('cars'));
-//addBook('Quenta Silmarillion', 'Pengolodh', 'History');
-//addBook('The Art of Second Breakfast', 'Peregrin Took', '');
+markAsRead(1);
+markAsRead('1');
+markAsRead(104);
+displayBooks(getBooksByGenre('cars'));
+displayBooks(getBooksByAuthor(''));
+addBook('Quenta Silmarillion', 'Pengolodh', 'History');
+addBook('The Art of Second Breakfast', 'Peregrin Took');
