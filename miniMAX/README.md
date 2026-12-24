@@ -1,6 +1,6 @@
-# 📚 miniMAX Reading List Manager
+# 📚 Reading List Manager
 
-An extended version of **mini**, with additional functionality and a modular project structure.
+Practice project.
 
 #### Features
 
