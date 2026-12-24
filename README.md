@@ -20,4 +20,6 @@ A simplified demonstration of the Reading List Manager, implemented in fewer tha
 
 A browser-based version of the Reading List Manager, implemented separately from the original Node.js application. *with help from chatGPT*
 
+[Original Assignment](https://hub.hackyourfuture.nl/core-program-week-6-assignment)
+
 *Thank you for reviewing my code!*
