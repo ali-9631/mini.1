@@ -16,7 +16,7 @@ JavaScript functions, array methods and object manipulation, input and data vali
 
 A simplified demonstration of the Reading List Manager, implemented in fewer than 100 lines of JavaScript.
 
-#### Middle-earth Reading List Manager
+#### 📜 Middle-earth Reading List Manager
 
 [Preview](https://ali-9631.github.io/LOTR/readingList.html)
 
