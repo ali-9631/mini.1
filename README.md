@@ -8,7 +8,7 @@ Add, delete, search, and filter books; track reading progress; manage library da
 
 #### Learning Objectives
 
-JavaScript fundamentals, data manipulation, validation, file handling, error handling, and npm packages.
+JavaScript fundamentals, array methods, object manipulation, modules, data validation, synchronous file handling, error handling, and npm packages.
 
 [Original Assignment](https://hub.hackyourfuture.nl/core-program-week-6-assignment)
 
