@@ -18,6 +18,6 @@ A simplified demonstration of the Reading List Manager, implemented in fewer tha
 
 **[Live Preview](https://ali-9631.github.io/LOTR/readingList.html)**
 
-A browser-based version of the Reading List Manager, implemented separately from the original Node.js application. (with help from chatGPT)
+A browser-based version of the Reading List Manager, implemented separately from the original Node.js application. *with help from chatGPT*
 
 *Thank you for reviewing my code!*
