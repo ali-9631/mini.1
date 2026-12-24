@@ -22,54 +22,48 @@ function validateLibrary(books) {
   return Array.isArray(books) && books.every((book) => validateBook(book));
 }
 
-function generateID() {
-  const library = loadBooks();
-  return library.reduce((max, book) => (book.id > max ? book.id : max), 0) + 1;
+function generateID(books) {
+  return books.reduce((max, book) => (book.id > max ? book.id : max), 0) + 1;
 }
 
 //File operations:
-function loadBooks() {
+export function loadBooks() {
+  let books;
+
   try {
-    const books = JSON.parse(fs.readFileSync('books.json', 'utf8'));
-
-    if (!validateLibrary(books)) {
-      console.error(
-        `Error: Invalid library, please follow this structure: books = [{id: "number", author: "string", genre: "string", read: "boolean"},]`
-      );
-      backup('books.json');
-      console.log('Creating a new library');
-      return [];
-    }
-
-    return books;
+    books = JSON.parse(fs.readFileSync('books.json', 'utf8'));
   } catch (error) {
     if (error.code === 'ENOENT') {
-      console.error('Error: books.json is missing\nCreating a new library');
+      console.log('Creating a new library');
       return [];
     }
 
-    if ((error.name = 'SyntaxError')) {
-      console.error('Error: books.json is corrupt');
-      backup('books.json');
-      console.log('Creating a new library');
-      return [];
-    } else throw Error('Loading failed:', error.message);
+    if (error.name === 'SyntaxError') {
+      backup();
+      throw new Error('books.json contains invalid JSON');
+    }
+
+    throw new Error(`Loading failed: ${error.message}`);
   }
+
+  if (!validateLibrary(books)) {
+    backup();
+    throw new Error('Invalid library structure');
+  }
+
+  return books;
 }
 
 function saveBooks(books) {
   if (!validateLibrary(books)) {
-    console.error(
-      'Error: Invalid library, please follow this structure: books = [{id: "number", author: "string", genre: "string", read: "boolean"},]'
-    );
-    return;
+    throw new Error(`Invalid library structure`);
   }
 
   try {
     fs.writeFileSync('books.json', JSON.stringify(books, null, 2));
     console.log('Saved to books.json');
   } catch (error) {
-    throw Error('Saving failed:', error.message);
+    throw new Error(`Saving failed:, ${error.message}`);
   }
 }
 
@@ -82,13 +76,16 @@ function backup() {
     fs.writeFileSync(backupName, content);
     console.log('books.json backed up successfully');
   } catch (error) {
-    throw Error('Backup failed:', error.message);
+    throw new Error(`Backup failed:, ${error.message}`);
   }
 }
 
 //Book management:
 export function addBook(title, author, genre, read) {
-  const id = generateID();
+  const books = loadBooks();
+
+  const id = generateID(books);
+
   if (!read) read = false;
 
   const book = {
@@ -101,19 +98,17 @@ export function addBook(title, author, genre, read) {
 
   if (!validateBook(book)) {
     console.error(
-      'Error: Invalid book, please follow this structure: ("title","author","genre", optional:boolean)'
+      'Error: Invalid book format, please follow this structure: ("title","author","genre", optional:boolean)'
     );
     return;
   }
 
-  const books = loadBooks();
-
-  const matchTitle = books.some(
+  const match = books.some(
     (existing) =>
       existing.title.trim().toLowerCase() === book.title.trim().toLowerCase()
   );
 
-  if (matchTitle) {
+  if (match) {
     console.error(`Error: "${book.title}" already exists`);
   } else {
     books.push(book);
@@ -159,8 +154,8 @@ export function markAsRead(id) {
 }
 
 //Book queries
-function getTotalBooks() {
-  return loadBooks().length;
+function getTotalBooks(books) {
+  return books.length;
 }
 
 export function hasUnreadBooks() {
@@ -232,10 +227,10 @@ export function printAllBooks() {
 
 export function printSummary() {
   const books = loadBooks();
-  const total = getTotalBooks();
+  const total = getTotalBooks(books);
 
   const readCount = books.filter((book) => book.read).length;
-  const unreadCount = total - readCount;
+  const unreadCount = getTotalBooks(books) - readCount;
 
   console.log(chalk.bold('\n📊 SUMMARY\n'));
   console.log(chalk.bold(`Total Books: ${total}`));
