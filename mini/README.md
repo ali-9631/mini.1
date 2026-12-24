@@ -2,7 +2,7 @@
 
 #### About
 
-This is a small practice project focused on JavaScript fundamentals, array methods, functions and validation.
+This is a small practice project focused on JavaScript fundamentals, array methods, object manipulation, functions and validation.
 
 It validates the library data, checks for unread books, finds books by genre, marks books as read and prints a reading report with a summary.
 
