@@ -4,7 +4,7 @@
 
 #### Features
 
-Add books with duplicate-title checking, find unread books, mark books as read, filter by genre and author. Load, save and back up library data using JSON, validate book and library data, display reading lists and summary, and format terminal output using Chalk.
+Add books with duplicate-title checking, find unread books, mark books as read, filter by genre and author. Load, save and back up library data using JSON, validate book and library data, display reading lists, summary, and format terminal output using Chalk.
 
 #### Learning Objectives
 
