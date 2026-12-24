@@ -1,6 +1,6 @@
 # 📚 Reading List Manager
 
-** Practice project.
+**Practice project**
 
 #### Features
 
