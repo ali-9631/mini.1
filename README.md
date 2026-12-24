@@ -18,7 +18,7 @@ A simplified demonstration of the Reading List Manager, implemented in fewer tha
 
 #### 📜 Middle-earth Reading List Manager
 
-[Preview](https://ali-9631.github.io/LOTR/readingList.html)
+[Preview](https://ali-9631.github.io/LOTR/readingListManager/readingList.html)
 
 A static, browser-based demonstration of Reading List Manager. *with help from chatGPT*
 
