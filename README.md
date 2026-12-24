@@ -8,7 +8,7 @@ Add books with duplicate-title checking, delete books, find unread books, mark b
 
 #### Learning Objectives
 
-JavaScript functions, array methods and object manipulation, input and validation, synchronous file system operations, error handling, and using npm packages.
+JavaScript functions, array methods and object manipulation, input and data validation, synchronous file system operations, error handling, and using npm packages.
 
 #### mini
 
