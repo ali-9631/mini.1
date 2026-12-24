@@ -9,3 +9,9 @@ Add books with duplicate-title checking, find unread books, mark books as read, 
 #### Learning Objectives
 
 JavaScript functions, array methods and object manipulation, input/output validation, synchronous file system operations, error handling, and using npm packages.
+
+#### mini
+
+A simplified demonstration of the Reading List Manager, implemented in fewer than 100 lines of JavaScript.
+
+Thank you for reviewing my code!
