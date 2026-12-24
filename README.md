@@ -14,4 +14,4 @@ JavaScript functions, array methods and object manipulation, input/output valida
 
 A simplified demonstration of the Reading List Manager, implemented in fewer than 100 lines of JavaScript.
 
-Thank you for reviewing my code!
+*Thank you for reviewing my code!*
