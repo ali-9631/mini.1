@@ -113,11 +113,9 @@ export function addBook(title, author, genre, read) {
   } else {
     books.push(book);
 
-    if (validateLibrary(books)) {
-      console.log(`"${book.title}" is added`);
+    saveBooks(books); //Beatiful//
 
-      saveBooks(books); //Beatiful//
-    }
+    console.log(`"${book.title}" is added`);
   }
 }
 
@@ -147,10 +145,31 @@ export function markAsRead(id) {
     return book;
   });
 
-  if (validateLibrary(updated)) {
-    console.log(`"${match.title}" is marked as read`);
-    saveBooks(updated);
+  saveBooks(updated);
+
+  console.log(`"${match.title}" is marked as read`);
+}
+
+export function deleteBook(id) {
+  if (typeof id !== 'number') {
+    console.error('Error: id must be a number');
+    return;
   }
+
+  const books = loadBooks();
+
+  const match = books.find((book) => book.id === id);
+
+  if (!match) {
+    console.error(`Error: No books found with id ${id}`);
+    return;
+  }
+
+  const updated = books.filter((book) => book.id !== id);
+
+  saveBooks(updated);
+
+  console.log(`"${match.title}" is deleted`);
 }
 
 //Book queries
