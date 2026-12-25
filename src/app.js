@@ -18,7 +18,7 @@ loadBooks();
 
 markAsRead(4);
 
-deleteBook(13);
+deleteBook(3);
 
 addBook('Herblore of the Shire', 'Meriadoc Brandybuck', 'Flora');
 
