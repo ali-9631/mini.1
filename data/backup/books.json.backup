@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "There and Back Again",
+    "author": "Bilbo Baggins",
+    "genre": "Memoir",
+    "read": true
+  },
+  {
+    "id": 2,
+    "title": "The Children of Húrin",
+    "author": "Dírhavel",
+    "genre": "Tragedy",
+    "read": false
+  },
+  {
+    "id": 3,
+    "title": "Noldolantë",
+    "author": "Maglor",
+    "genre": "Poetry",
+    "read": true
+  },
+  {
+    "id": 4,
+    "title": "The Tale of Aragorn and Arwen",
+    "author": "Barahir",
+    "genre": "Romance",
+    "read": false
+  },
+  {
+    "id": 5,
+    "title": "The Scroll of Isildur",
+    "author": "Isildur",
+    "genre": "History",
+    "read": false
+  },
+  {
+    "id": 6,
+    "title": "Aldudénië",
+    "author": "Elemmírë",
+    "genre": "Lament",
+    "read": false
+  },
+  {
+    "id": 7,
+    "title": "Ainulindalë",
+    "author": "Rúmil",
+    "genre": "Mythology",
+    "read": true
+  },
+  {
+    "id": 8,
+    "title": "Annals of Valinor",
+    "author": "Rúmil",
+    "genre": "Chronicle",
+    "read": true
+  },
+  {
+    "id": 9,
+    "title": "The Red Book of Westmarch",
+    "author": "Bilbo Baggins",
+    "genre": "Chronicle",
+    "read": true
+  },
+  {
+    "id": 10,
+    "title": "Annals of Beleriand",
+    "author": "Pengolodh",
+    "genre": "Chronicle",
+    "read": false
+  },
+  {
+    "id": 11,
+    "title": "Quenta Silmarillion",
+    "author": "Pengolodh",
+    "genre": "History",
+    "read": false
+  },
+  {
+    "id": 12,
+    "title": "The Song of Parting",
+    "author": "Beren Erchamion",
+    "genre": "Poetry",
+    "read": false
+  }
+]
