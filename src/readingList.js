@@ -31,7 +31,7 @@ export function loadBooks() {
   let books;
 
   try {
-    books = JSON.parse(fs.readFileSync('books.json', 'utf8'));
+    books = JSON.parse(fs.readFileSync('data/books.json', 'utf8'));
   } catch (error) {
     if (error.code === 'ENOENT') {
       console.log('Creating a new library');
@@ -60,7 +60,7 @@ function saveBooks(books) {
   }
 
   try {
-    fs.writeFileSync('books.json', JSON.stringify(books, null, 2));
+    fs.writeFileSync('data/books.json', JSON.stringify(books, null, 2));
     console.log('Saved to books.json');
   } catch (error) {
     throw new Error(`Saving failed:, ${error.message}`);
@@ -69,10 +69,10 @@ function saveBooks(books) {
 
 function backup() {
   const timestamp = new Date().toISOString().replaceAll(':', '-');
-  const backupName = `books.json.backup.${timestamp}`;
+  const backupName = `data/backup/books.json.backup.${timestamp}`;
 
   try {
-    const content = fs.readFileSync('books.json', 'utf8');
+    const content = fs.readFileSync('data/books.json', 'utf8');
     fs.writeFileSync(backupName, content);
     console.log('books.json backed up successfully');
   } catch (error) {
