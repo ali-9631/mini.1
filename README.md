@@ -1,6 +1,6 @@
 # 📚 Reading List Manager
 
-**Practice project**, 18 - 24 December 2026
+**Practice project**, 18 - ? December 2026
 
 #### Features
 
