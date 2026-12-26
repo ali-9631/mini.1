@@ -6,11 +6,11 @@
 
 Add, delete, search, and filter books; track reading progress; manage library data with JSON (load, save, and backup); validate data; and display formatted reading lists and summaries using Chalk.
 
+[Original Assignment](https://hub.hackyourfuture.nl/core-program-week-6-assignment)
+
 #### Learning Objectives
 
 JavaScript fundamentals, functions, array methods, object manipulation, modules, data validation, synchronous file handling, error handling, and npm packages.
-
-[Original Assignment](https://hub.hackyourfuture.nl/core-program-week-6-assignment)
 
 #### mini
 
