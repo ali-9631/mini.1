@@ -16,6 +16,8 @@ JavaScript fundamentals, functions, array methods, object manipulation, modules,
 
 A simplified demonstration of the Reading List Manager, implemented in 100 lines of JavaScript.
 
+[Assignment](https://hub.hackyourfuture.nl/technical-assignment)
+
 #### 📜 Middle-earth Reading List Manager
 
 [Preview](https://ali-9631.github.io/LOTR/readingListManager/readingList.html)
